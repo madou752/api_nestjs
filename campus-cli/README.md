@@ -54,3 +54,14 @@ Au final un paquet n'est pas vraiment utile, JavaScript a déjà `Intl.RelativeT
 const rtf = new Intl.RelativeTimeFormat('fr')
 console.log(rtf.format(-3, 'day')) // il y a 3 jours
 ```
+
+## Stock (`stock.js`)
+
+```bash
+node stock.js 5   # 5 exemplaires disponibles
+node stock.js 0   # Rupture de stock
+```
+
+Pourquoi `if (process.argv[2])` se trompe avec `0` ?
+
+`process.argv[2]` c'est une string, donc `'0'` et pas `0`. Une string pas vide est truthy, donc le if passe même quand le stock vaut 0. Faut convertir avec `Number` et comparer avec `stock === 0`.
